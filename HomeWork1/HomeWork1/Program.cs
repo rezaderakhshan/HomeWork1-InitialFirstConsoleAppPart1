@@ -64,7 +64,7 @@ do
     counterSecretWord++;
     Console.WriteLine($"Wrong! try again. try number {counterSecretWord}");
     Console.Write("Guess the word: ");
-     userInput = Console.ReadLine();
+    userInput = Console.ReadLine();
 
 }
 while (userInput != secretWord);
@@ -74,8 +74,33 @@ if (secretWord == userInput)
     Console.WriteLine($"Congratulations! you guessed the word correctly after {counterSecretWord}");
 }
 
+Console.WriteLine("====================== Home Work 1.5 ======================");
+List<int> oddNumbers = new List<int>();
+Console.Write("Enter a number: ");
+bool isValidInputNumber = int.TryParse(Console.ReadLine(), out int number);
 
+do
+{
+    Console.Write("Enter a number: ");
+    isValidInputNumber = int.TryParse(Console.ReadLine(), out number);
+}
+while (!isValidInputNumber || number < 1);
 
+if (isValidInputNumber && number > 1)
+{
+    for (int i = 1; i <= number; i++)
+    {
+        if (i % 2 == 1) oddNumbers.Add(i);
+    }
 
-
+    if (oddNumbers.Count > 0)
+    {
+        foreach (int member in oddNumbers)
+        {
+            Console.WriteLine(member);
+        }
+        Console.WriteLine($"sum of odd number(s) between 1 and {number} is {oddNumbers.Sum()}");
+    }
+}
+else { Console.WriteLine("Invalid number"); }
 Console.ReadKey();
