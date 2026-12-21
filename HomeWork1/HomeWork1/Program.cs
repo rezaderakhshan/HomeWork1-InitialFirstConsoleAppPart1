@@ -81,16 +81,20 @@ if (secretWord == userInput)
 Console.WriteLine("====================== Home Work 1.5 ======================");
 List<int> oddNumbers = new List<int>();
 Console.Write("Enter a number: ");
-bool isValidInputNumber = int.TryParse(Console.ReadLine(), out int number);
+int number = int.Parse(Console.ReadLine());
 
 do
 {
-    Console.Write("Enter a number: ");
-    isValidInputNumber = int.TryParse(Console.ReadLine(), out number);
-}
-while (!isValidInputNumber || number < 1);
+    if (number < 1)
+    {
 
-if (isValidInputNumber && number > 1)
+    Console.Write("Enter a number: ");
+    number = int.Parse(Console.ReadLine());
+    }
+}
+while ( number < 1);
+
+if ( number > 1)
 {
     for (int i = 1; i <= number; i++)
     {
@@ -99,10 +103,7 @@ if (isValidInputNumber && number > 1)
 
     if (oddNumbers.Count > 0)
     {
-        foreach (int member in oddNumbers)
-        {
-            Console.WriteLine(member);
-        }
+        
         Console.WriteLine($"sum of odd number(s) between 1 and {number} is {oddNumbers.Sum()}");
     }
 }
