@@ -61,17 +61,21 @@ int counterSecretWord = 0;
 
 do
 {
-    counterSecretWord++;
-    Console.WriteLine($"Wrong! try again. try number {counterSecretWord}");
-    Console.Write("Guess the word: ");
-    userInput = Console.ReadLine();
+    if (secretWord != userInput)
+    {
+
+        counterSecretWord++;
+        Console.WriteLine($"Wrong! try again. try number {counterSecretWord}");
+        Console.Write("Guess the word: ");
+        userInput = Console.ReadLine();
+    }
 
 }
 while (userInput != secretWord);
 
 if (secretWord == userInput)
 {
-    Console.WriteLine($"Congratulations! you guessed the word correctly after {counterSecretWord}");
+    Console.WriteLine($"Congratulations! you guessed the word correctly in {counterSecretWord+1} try");
 }
 
 Console.WriteLine("====================== Home Work 1.5 ======================");
