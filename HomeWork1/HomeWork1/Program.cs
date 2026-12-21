@@ -52,6 +52,30 @@ if (userGuess == randomNumber)
 
 }
 
+Console.WriteLine("====================== Home Work 1.4 ======================");
+
+string secretWord = "reza";
+Console.Write("Guess the word: ");
+string userInput = Console.ReadLine();
+int counterSecretWord = 0;
+
+do
+{
+    counterSecretWord++;
+    Console.WriteLine($"Wrong! try again. try number {counterSecretWord}");
+    Console.Write("Guess the word: ");
+     userInput = Console.ReadLine();
+
+}
+while (userInput != secretWord);
+
+if (secretWord == userInput)
+{
+    Console.WriteLine($"Congratulations! you guessed the word correctly after {counterSecretWord}");
+}
+
+
+
 
 
 Console.ReadKey();
