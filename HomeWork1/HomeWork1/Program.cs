@@ -1,12 +1,13 @@
 ﻿// Home work 1.1
+Console.WriteLine("====================== Home Work 1.1 ======================");
 
 int age = 26;
 const string wellcomeMessage = "Wellcome to C#";
 Console.WriteLine($"Hello Reza {wellcomeMessage}");
 Console.WriteLine($"Age variable is: {age}");
 
-
 // Home work 1.2
+Console.WriteLine("====================== Home Work 1.2 ======================");
 
 Console.Write("Enter Your name:");
 string name = Console.ReadLine();
@@ -23,5 +24,34 @@ else
 {
     Console.WriteLine("You entered invalid number press any key to exit");
 }
+
+// Home work 1.3
+Console.WriteLine("====================== Home Work 1.3 ======================");
+
+int randomNumber = Random.Shared.Next(1, 11);
+int counter = 5;
+Console.Write("Enter an integer number: ");
+int userGuess = int.Parse(Console.ReadLine());
+
+while (userGuess != randomNumber)
+{
+    for (int i = 1; i < counter; i++)
+    {
+        Console.Write("Enter an integer number: ");
+        userGuess = int.Parse(Console.ReadLine());
+    }
+    Console.WriteLine($"Number was {randomNumber}");
+    break;
+
+}
+
+if (userGuess == randomNumber)
+{
+
+    Console.WriteLine("Congrats");
+
+}
+
+
 
 Console.ReadKey();
